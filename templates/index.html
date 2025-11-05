@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dummy Ticket Generator</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <div class="form-container">
+        <form action="/generate-ticket" method="POST">
+            <h2>Generate Gozayaan Style Ticket</h2>
+
+            <h3>Passenger Information</h3>
+            <label for="name">Full Name:</label>
+            <input type="text" id="name" name="passenger_name" placeholder="e.g., MR. KHALED" required>
+
+            <label for="passenger_type">Passenger Type:</label>
+            <select id="passenger_type" name="passenger_type" required>
+                <option value="Adult">Adult</option>
+                <option value="Child">Child</option>
+                <option value="Infant">Infant</option>
+            </select>
+            
+            <h3>Airline & Flight</h3>
+            <label for="airline">Select Airline:</label>
+            <select id="airline" name="airline" required>
+                <option value="Biman Bangladesh Airlines">Biman Bangladesh Airlines</option>
+                <option value="US-Bangla Airlines">US-Bangla Airlines</option>
+                <option value="Novoair">Novoair</option>
+                <option value="Air Astra">Air Astra</option>
+            </select>
+
+            <label for="flight_no">Flight Number (e.g., BG-501):</label>
+            <input type="text" id="flight_no" name="flight_no" value="BG-501" required>
+
+            <label for="cabin_class">Cabin / Class (e.g., Economy (T)):</label>
+            <input type="text" id="cabin_class" name="cabin_class" value="Economy (T)" required>
+            
+            <h3>Itinerary (ভ্রমণ বিবরণ)</h3>
+            <label for="departure">Departure City & Airport (e.g., Sylhet Osmani (ZYL)):</label>
+            <input type="text" id="departure" name="departure_city" value="Sylhet Osmani (ZYL)" required>
+            
+            <label for="arrival">Arrival City & Airport (e.g., Cox's Bazar (CXB)):</label>
+            <input type="text" id="arrival" name="arrival_city" value="Cox's Bazar (CXB)" required>
+            
+            <label for="dep_time">Departure Date & Time:</label>
+            <input type="datetime-local" id="dep_time" name="departure_time" required>
+            
+            <label for="arr_time">Arrival Date & Time:</label>
+            <input type="datetime-local" id="arr_time" name="arrival_time" required>
+
+            <label for="flight_time">Total Flight Time (e.g., 1 Hour 30 Minute):</label>
+            <input type="text" id="flight_time" name="flight_time" value="1 Hour 30 Minute" required>
+
+            <label for="baggage">Baggage Info (e.g., 20 Kilograms):</label>
+            <input type="text" id="baggage" name="baggage" value="ADT -> Check in: 20 Kilograms" required>
+            
+            <button type="submit">Generate Ticket</button>
+        </form>
+    </div>
+</body>
+</html>
